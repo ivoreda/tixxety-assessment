@@ -9,4 +9,4 @@ SyncSessionLocal = sessionmaker(bind=sync_engine, autoflush=False, autocommit=Fa
 
 def get_sync_session():
     with SyncSessionLocal() as session:
-    yield session
+        yield session

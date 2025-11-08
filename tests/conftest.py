@@ -25,11 +25,11 @@ async def apply_migrations():
 @pytest.fixture()
 async def db_session() -> AsyncSession:
     async with AsyncSessionLocal() as session:
-    yield session
+        yield session
 
 
 @pytest.fixture()
 async def client():
     async with AsyncClient(app=app, base_url="http://test") as ac:
-    yield ac
+        yield ac
     
