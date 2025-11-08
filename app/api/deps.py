@@ -4,4 +4,4 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 
 async def get_db(session: AsyncSession = Depends(get_async_session)):
-return session
+    return session

@@ -10,12 +10,12 @@ router = APIRouter(prefix="/events", tags=["events"])
 
 @router.post("/", response_model=EventOut)
 async def create_event(payload: EventCreate, db: AsyncSession = Depends(get_db)):
-svc = EventService(db)
-event = await svc.create(payload)
-return event
+    svc = EventService(db)
+    event = await svc.create(payload)
+    return event
 
 
 @router.get("/", response_model=list[EventOut])
 async def list_events(db: AsyncSession = Depends(get_db)):
-svc = EventService(db)
-return await svc.list()
+    svc = EventService(db)
+    return await svc.list()

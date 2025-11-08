@@ -12,9 +12,9 @@ router = APIRouter(prefix="/tickets", tags=["tickets"])
 async def reserve_ticket(payload: TicketReserve, db: AsyncSession = Depends(get_db)):
     svc = TicketService(db)
     try:
-    ticket = await svc.reserve(payload.user_id, payload.event_id)
+        ticket = await svc.reserve(payload.user_id, payload.event_id)
     except ValueError as e:
-    raise HTTPException(status_code=400, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))
     return ticket
 
 
@@ -23,5 +23,5 @@ async def pay_ticket(ticket_id: int, db: AsyncSession = Depends(get_db)):
     svc = TicketService(db)
     ok = await svc.pay(ticket_id)
     if not ok:
-    raise HTTPException(status_code=400, detail="Ticket cannot be paid")
+        raise HTTPException(status_code=400, detail="Ticket cannot be paid")
     return {"status": "paid"}
